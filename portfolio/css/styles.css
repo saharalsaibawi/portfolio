@@ -1,0 +1,410 @@
+body {
+    background-color: rgba(227, 228, 222, 0.187);
+    position: relative;
+}
+
+.HomeBar {
+    display: flex; /* ترتيب العناصر أفقي */
+    justify-content: center; /* تصفية العناوين بالمنتصف أفقيًا */
+    gap: 16px; /* مسافة بسيطة بين العناوين */
+    font-family: Arial, sans-serif;
+    padding-top: 20px; /* مسافة من أعلى الصفحة */
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    min-height: 60px;
+}
+
+.HomeBar h1 {
+    color: #ff06d1; /* لون الخط */
+    font-size: 18px; /* حجم الخط */
+    cursor: context-menu; /* مؤشر الفأرة */
+    margin: 0; /* إزالة المارجن الافتراضي */
+    transition: color 0.3s, transform 0.3s; /* تأثير ناعم عند الهوف */
+    position: relative;
+    z-index: 3;
+}
+.HomeBar h1:hover {
+    color: rgb(0, 0, 0); /* تغيير اللون عند المرور */
+    transform: scale(1.04); /* تكبير خفيف عند الهوف */
+}
+
+/* إضافة النجوم كخلفية */
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* السماح بالنقر على العناصر الأخرى */
+    z-index: -1; /* وضع النجوم خلف العناصر الأخرى */
+}
+
+.star {
+    position: absolute;
+    background-color: #ff06d1;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 1.5s infinite alternate;
+    z-index: 1;
+    filter: blur(0.2px);
+}
+
+@keyframes twinkle {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* صورة الملف الشخصي */
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative; /* لتكون نقطة البداية للأسهم */
+    z-index: 4; /* الصورة فوق الأسهُم */
+}
+
+.image-container img {
+    max-width: 320px; /* أقصى عرض للصور على الشاشات الكبيرة */
+    width: 100%;      /* يجعل الصورة متجاوبة */
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px; /* اختياري */
+}
+
+/* أصغر على الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .image-container img {
+    max-width: 200px;
+  }
+}
+
+/* replace old left-text/right-text rules with this clean layout + arrows */
+.profile-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    margin-top: 50px;
+    margin-bottom: 28px; /* فراغ أسفل قبل العنوان */
+}
+
+/* Responsive layout: desktop -> tablet -> mobile */
+.profile-wrapper {
+  max-width: 1200px;
+  margin: 50px auto 28px;
+  padding: 0 20px;
+  gap: 36px;
+}
+
+/* larger layouts: keep horizontal with generous image */
+@media (max-width: 1100px) {
+  .profile-wrapper { gap: 28px; }
+  .labels { min-width: 140px; }
+  .image-container img { max-width: 260px; }
+}
+
+/* tablet / small laptop: stack vertically, center labels horizontally */
+@media (max-width: 880px) {
+  .profile-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  /* labels become compact row above/below the image */
+  .labels {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-around;
+    min-width: 0;
+    gap: 12px;
+  }
+  .labels.left, .labels.right { align-items: center; text-align: center; }
+
+  /* shrink arrows area and keep them behind the image */
+  .arrow-svg {
+    height: 180px;
+    top: 46%;
+  }
+
+  .image-container img { max-width: 220px; }
+}
+
+/* small phones: single column, full-width content, readable paddings */
+@media (max-width: 520px) {
+  .profile-wrapper { padding: 8px 14px; gap: 14px; }
+
+  .labels { gap: 8px; font-size: 14px; }
+  .image-container img { max-width: 170px; width: 70%; }
+
+  /* cards stack vertically: image above text */
+  .card {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 16px;
+  }
+  .card img { width: 100%; max-width: 420px; border-radius: 10px; }
+
+  .text-content { padding: 8px 6px; text-align: center; }
+  .project-title, .page-title { font-size: 18px; }
+  .text-content p { font-size: 15px; line-height: 1.45; }
+
+  /* reduce drawn sizes for scribbles and arrows */
+  .scribble-svg, .project-scribble { width: 92%; top: 46%; }
+  .arrow-svg { height: 140px; top: 48%; }
+}
+
+/* labels containers (vertical stacks) */
+.labels {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 3; /* sit above SVG arrows */
+    min-width: 160px;
+}
+
+.labels.left {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.labels.right {
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* individual label style */
+.label {
+    background: rgba(255,255,255,0.04);
+    color: #ff06d1;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(158, 153, 153, 0.35);
+    transition: transform .18s ease, background .18s ease;
+}
+
+.label:hover { transform: translateY(-4px); background: rgba(255,255,255,0.07); }
+
+/* SVG overlay for smooth curved arrows */
+.arrow-svg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1; /* اجعل الأسهُم خلف الصورة */
+}
+
+/* path styling + soft animation */
+.arrow-svg .curve {
+    fill: none;
+    stroke: #ff06d1;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.95;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+    transition: stroke 0.2s ease, opacity 0.2s ease;
+    stroke-dasharray: 240;
+    stroke-dashoffset: 240;
+    animation: draw 1.6s cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+/* stagger the animation slightly */
+.arrow-svg .left-1 { animation-delay: 0.05s; }
+.arrow-svg .left-2 { animation-delay: 0.18s; }
+.arrow-svg .left-3 { animation-delay: 0.32s; }
+.arrow-svg .right-1 { animation-delay: 0.08s; }
+.arrow-svg .right-2 { animation-delay: 0.22s; }
+.arrow-svg .right-3 { animation-delay: 0.36s; }
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* عنوان الصفحة تحت كل شيء */
+.page-title {
+    text-align: center;
+    margin: 18px 0 42px;
+    color: #ff06d1;
+    font-size: 28px;
+    font-weight: 700;
+
+}
+
+/* responsive tweaks */
+@media (max-width: 880px) {
+  .profile-wrapper { flex-direction: column; gap: 18px; padding: 20px; }
+  .labels { flex-direction: row; width: 100%; justify-content: space-between; min-width: 0; }
+  .labels.left, .labels.right { align-items: center; text-align: center; }
+  .arrow-svg { height: 220px; top: 44%; }
+  .image-container img { max-width: 180px; }
+  .label { padding: 6px 10px; min-width: 120px; }
+}
+
+.card{
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin: 30px;
+    position: relative;
+}
+.card img {
+    width: 360px;
+    height: auto;
+    object-fit: cover;
+    border: 2px solid #ff06d1;
+    border-radius: 12px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2; /* image above arrow */
+}
+
+/* keep text above */
+.text-content { position: relative; z-index: 3; }
+
+.text-content {
+    display: flex;
+    flex-direction: column;    /* ترتيب النصوص عموديًا */
+    justify-content: flex-start;
+}
+
+.text-content h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.text-content h2 {
+    margin: 5px 0;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.text-content p {
+    margin: 5px 0;
+    font-size: 16px;
+    line-height: 1.4;
+}
+.text-content p:hover {
+    color: #0e0e0e;
+}
+
+/* card decorative background: few pink filled circles + hearts */
+.card { position: relative; overflow: visible; }
+.card-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* خلف الصورة والنص */
+  pointer-events: none;
+}
+
+/* dots (filled circles) */
+.card-decor .dot {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff9ccf 0%, #ff06d1 100%);
+  opacity: 0.95;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.06));
+}
+
+/* hearts — simple filled CSS hearts (rotated square + two circles) */
+.card-decor .heart {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: #ff6fbf;
+  transform: rotate(-45deg);
+  border-radius: 5px;
+  opacity: 0.95;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,0.06));
+}
+.card-decor .heart::before,
+.card-decor .heart::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: #ff06d1;
+  border-radius: 50%;
+}
+.card-decor .heart::before { top: -14px; left: 0; }
+.card-decor .heart::after  { left: 14px; top: 0; }
+
+/* sizes & positions (kept few and asymmetric feel) */
+.card-decor .d1  { width: 44px; height: 44px; left: 4%;  top: 8%;  transform: rotate(-6deg);  opacity: .9; }
+.card-decor .d2  { width: 28px; height: 28px; right: 8%;  top: 6%;  transform: rotate(4deg);   opacity: .9; }
+.card-decor .d3  { width: 30px; height: 30px; left: 18%; top: 22%; transform: rotate(-10deg); opacity: .9; }
+.card-decor .d4  { width: 42px; height: 42px; right: 24%; top: 34%; transform: rotate(8deg);   opacity: .88; }
+.card-decor .d5  { width: 24px; height: 24px; left: 12%; bottom: 12%; transform: rotate(-4deg); opacity: .95; }
+.card-decor .d6  { width: 36px; height: 36px; right: 6%;  top: 56%; transform: rotate(4deg);   opacity: .9; }
+.card-decor .d7  { width: 18px; height: 18px; left: 50%; top: 8%;  transform: translateX(-50%) rotate(12deg); opacity: .92; }
+.card-decor .d8  { width: 28px; height: 28px; left: 72%; bottom: 28%; transform: rotate(-8deg); opacity: .9; }
+.card-decor .d9  { width: 22px; height: 22px; right: 42%; top: 72%; transform: rotate(6deg);   opacity: .9; }
+.card-decor .d10 { width: 14px; height: 14px; left: 40%; top: 44%; transform: rotate(-18deg); opacity: .95; }
+
+/* توزيع القلوب (غير متداخلة مع الدوائر) */
+.card-decor .h1  { width: 30px; height: 30px; left: 22%; top: 58%; transform: rotate(-45deg) scale(1); }
+.card-decor .h2  { width: 18px; height: 18px; right: 18%; top: 16%; transform: rotate(-45deg) scale(.9); }
+.card-decor .h3  { width: 22px; height: 22px; left: 10%; top: 36%; transform: rotate(-45deg) scale(.95); }
+.card-decor .h4  { width: 26px; height: 26px; right: 6%; top: 46%; transform: rotate(-45deg) scale(1.02); }
+.card-decor .h5  { width: 20px; height: 20px; left: 36%; top: 74%; transform: rotate(-45deg) scale(.9); }
+.card-decor .h6  { width: 14px; height: 14px; right: 30%; bottom: 6%; transform: rotate(-45deg) scale(.85); }
+.card-decor .h7  { width: 34px; height: 34px; left: 62%; top: 18%; transform: rotate(-45deg) scale(1.05); }
+.card-decor .h8  { width: 16px; height: 16px; left: 82%; top: 46%; transform: rotate(-45deg) scale(.88); }
+.card-decor .h9  { width: 20px; height: 20px; right: 46%; top: 12%; transform: rotate(-45deg) scale(.95); }
+.card-decor .h10 { width: 12px; height: 12px; left: 4%;  bottom: 18%; transform: rotate(-45deg) scale(.85); }
+
+/* more positions for the extra dots (kept few and asymmetric feel) */
+.card-decor .d3  { width: 30px; height: 30px; left: 26%; top: 22%; transform: rotate(-10deg); opacity: .9; }
+.card-decor .d4  { width: 42px; height: 42px; right: 26%; top: 36%; transform: rotate(8deg); opacity: .88; }
+.card-decor .d5  { width: 24px; height: 24px; left: 14%; bottom: 10%; transform: rotate(-4deg); opacity: .95; }
+.card-decor .d6  { width: 36px; height: 36px; right: 6%; top: 56%; transform: rotate(4deg); opacity: .9; }
+.card-decor .d7  { width: 18px; height: 18px; left: 50%; top: 10%; transform: translateX(-50%) rotate(12deg); opacity: .92; }
+.card-decor .d8  { width: 28px; height: 28px; left: 72%; bottom: 28%; transform: rotate(-8deg); opacity: .9; }
+.card-decor .d9  { width: 22px; height: 22px; right: 42%; top: 72%; transform: rotate(6deg); opacity: .9; }
+.card-decor .d10 { width: 14px; height: 14px; left: 40%; top: 44%; transform: rotate(-18deg); opacity: .95; }
+
+/* extra hearts (varying sizes and positions) */
+.card-decor .h3  { width: 22px; height: 22px; left: 12%; top: 36%; transform: rotate(-45deg) scale(.95); }
+.card-decor .h4  { width: 26px; height: 26px; right: 6%; top: 36%; transform: rotate(-45deg) scale(1.02); }
+.card-decor .h5  { width: 20px; height: 20px; left: 36%; top: 74%; transform: rotate(-45deg) scale(.9); }
+.card-decor .h6  { width: 14px; height: 14px; right: 30%; bottom: 6%; transform: rotate(-45deg) scale(.85); }
+.card-decor .h7  { width: 34px; height: 34px; left: 62%; top: 18%; transform: rotate(-45deg) scale(1.05); }
+.card-decor .h8  { width: 16px; height: 16px; left: 82%; top: 46%; transform: rotate(-45deg) scale(.88); }
+.card-decor .h9  { width: 20px; height: 20px; right: 46%; top: 12%; transform: rotate(-45deg) scale(.95); }
+.card-decor .h10 { width: 12px; height: 12px; left: 4%;  bottom: 18%; transform: rotate(-45deg) scale(.85); }
+
+/* small-screen adjustments for the added decorations */
+@media (max-width: 680px) {
+  .card-decor .d3  { left: 20%; top: 20%; width: 24px; height: 24px; }
+  .card-decor .d4  { right: 22%; top: 34%; width: 32px; height: 32px; }
+  .card-decor .d5  { left: 12%; bottom: 8%; width: 18px; height: 18px; }
+  .card-decor .d6  { right: 6%; top: 54%; width: 28px; height: 28px; }
+  .card-decor .d7  { left: 50%; top: 8%; width: 14px; height: 14px; }
+  .card-decor .d8  { left: 70%; bottom: 26%; width: 20px; height: 20px; }
+  .card-decor .d9  { right: 38%; top: 68%; width: 18px; height: 18px; }
+  .card-decor .d10 { left: 36%; top: 40%; width: 12px; height: 12px; }
+
+  .card-decor .h3  { left: 10%; top: 34%; width: 18px; height: 18px; }
+  .card-decor .h4  { right: 8%; top: 34%; width: 20px; height: 20px; }
+  .card-decor .h5  { left: 32%; top: 70%; width: 16px; height: 16px; }
+  .card-decor .h6  { right: 26%; bottom: 6%; width: 12px; height: 12px; }
+  .card-decor .h7  { left: 60%; top: 16%; width: 26px; height: 26px; }
+  .card-decor .h8  { left: 78%; top: 44%; width: 12px; height: 12px; }
+  .card-decor .h9  { right: 44%; top: 10%; width: 14px; height: 14px; }
+  .card-decor .h10 { left: 4%; bottom: 14%; width: 10px; height: 10px; }
+}

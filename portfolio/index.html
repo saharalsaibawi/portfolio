@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Abril+Fatface|Poppins">
+    <script src="js/stars.js" defer></script>
+    <script src="js\wordHover.js" defer></script>
+  </head>
+<body>
+    <div class="HomeBar">
+        <h1>Home</h1>
+        <h1>About</h1>
+        <h1>Projects</h1>
+        <h1>Contact</h1>
+    </div>
+
+ <div class="profile-wrapper">
+  <!-- left labels (عمودية) -->
+  <div class="labels left">
+    <div class="label">Sahar Saad</div>
+    <div class="label">Passionate Coder</div>
+    <div class="label"> BSc Computer Science</div>
+    
+  </div>
+
+  <div class="image-container">
+      <img src="sahar.jpg" alt="My Image">
+  </div>
+
+  <!-- right labels (عمودية) -->
+  <div class="labels right">
+    <div class="label">Full-Stack Developer</div>
+    <div class="label">SQL & Data Handling</div>
+    <div class="label">Creative & Currious</div>
+  </div>
+
+  <!-- curved arrows overlay (SVG) -->
+  <svg class="arrow-svg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="#ff06d1"></path>
+      </marker>
+    </defs>
+
+    <!-- three left-pointing curves (start near center-right) -->
+    <path class="curve left-1" d="M640 200 C 520 180, 420 150, 300 110" marker-end="url(#arrowhead)"/>
+    <path class="curve left-2" d="M640 200 C 540 210, 440 200, 320 170" marker-end="url(#arrowhead)"/>
+    <path class="curve left-3" d="M640 200 C 560 240, 460 260, 340 230" marker-end="url(#arrowhead)"/>
+
+    <!-- three right-pointing curves (start near center-left) -->
+    <path class="curve right-1" d="M560 200 C 680 180, 780 150, 900 110" marker-end="url(#arrowhead)"/>
+    <path class="curve right-2" d="M560 200 C 660 210, 760 200, 880 170" marker-end="url(#arrowhead)"/>
+    <path class="curve right-3" d="M560 200 C 640 240, 740 260, 860 230" marker-end="url(#arrowhead)"/>
+  </svg>
+</div> <!-- نهاية .profile-wrapper -->
+
+<!-- عنوان تحت كل شيء -->
+<h1 class="page-title">My Portfolio</h1>
+<div class="card">
+  <!-- زخارف خلفية: نجمات (مثل HomeBar) -->
+  <div class="card-decor" aria-hidden="true"></div>
+   <img src="Screenshot 2025-12-01 055001.jpg.png" alt="Project 1 Image">
+     
+  <div class="text-content">
+    <h1>Medical Clinic System</h1>
+    <h2>Graduation Project</h2>
+    <p>Developed a medical clinic system using Java and MySQL. The system includes features such as patient registration, appointment scheduling, and billing. The project was designed to improve the efficiency and accuracy of medical clinic operations.</p>
+  </div> 
+
+</div>
+
+<br>
+</body>
+</html>
